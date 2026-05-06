@@ -1,0 +1,78 @@
+// 1. Data Initialization (data types, using arrays, building arrays,)
+DEFINE products AS a list of objects, each containing:
+    - id
+    - name
+    - price
+    - image URL
+    - description
+
+DEFINE Farmers AS a list of objects, each containing:
+    - id
+    - name
+    - location
+    - image URL
+    - description
+
+DEFINE Restaurants AS a list of objects, each containing:
+    - id
+    - name
+    - location
+    - specialization
+    - image URL
+    - description
+
+DEFINE cart AS an empty list
+
+// 2. Display Products
+FUNCTION displayProducts()
+    FOR EACH product IN products
+        CREATE a product card element
+        SET card title to product.name
+        SET card price to product.price
+        ADD an "Add to Cart" button
+        APPEND card to the main container
+    END FOR
+END FUNCTION
+
+// 3. Add to Cart Logic
+FUNCTION addToCart(product)
+    CHECK IF product already exists in cart
+    IF yes
+        INCREMENT the quantity of that item
+    ELSE
+        ADD product to cart with quantity 1
+    END IF
+    UPDATE the cart display to show new total items
+    SHOW a confirmation message
+END FUNCTION
+
+// 4. View Cart
+FUNCTION viewCart()
+    CLEAR current cart display
+    SET totalCost to 0
+    FOR EACH item IN cart
+        CALCULATE item subtotal (item.price * item.quantity)
+        DISPLAY item name, quantity, and subtotal
+        ADD subtotal to totalCost
+    END FOR
+    DISPLAY totalCost
+    ADD a "Checkout" button
+END FUNCTION
+
+// 5. Checkout Process (control structures, loops)
+FUNCTION checkout()
+    IF cart is empty
+        DISPLAY error "Cart is empty"
+    ELSE
+        CONFIRM order details with user
+        PROCESS payment (simulated)
+        CLEAR cart
+        DISPLAY success message "Order placed!"
+    END IF
+END FUNCTION
+
+// 6. Initialization
+CALL displayProducts()
+ADD event listener to "Add to Cart" buttons to call addToCart()
+ADD event listener to "View Cart" button to call viewCart()
+ADD event listener to "Checkout" button to call checkout()
